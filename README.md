@@ -3,7 +3,7 @@
 Automated test projects built with Playwright and TypeScript.
 
 ## Projects
-- [LogIn](./LogIn): UI tests for login and checkout flows
+- [LogIn](./Login): UI tests for login and checkout flows
 
 ## Setup
 Requires Node.js. See each project's README for how to run it.
