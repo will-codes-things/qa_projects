@@ -10,15 +10,12 @@ export class LoginPage {
 constructor (page: Page) {
     this.page = page;
     this.title = page.getByText('Swag Labs');
-    this.usernameInput = page.getByTestId('[data-test="username"]');
-    this.passwordInput = page.getByTestId('[data-test="password"]');
-    this.submitBtn = page.getByTestId('[data-test="login-button"]');
+    this.usernameInput = page.getByRole('textbox', { name: 'Username' });
+    this.passwordInput = page.getByRole('textbox', { name: 'Password' });
+    this.submitBtn = page.getByRole('button', { name: 'Login' });
 }
 
-async goto(url: string): Promise<void> {};
+async goto(): Promise<void> {
+   await this.page.goto('/');
 }
-
-await page.goto('https://www.saucedemo.com/');
-await page.locator('[data-test="username"]').click();
-await page.locator('[data-test="password"]').click();
-await page.locator('[data-test="login-button"]').click();
+}
