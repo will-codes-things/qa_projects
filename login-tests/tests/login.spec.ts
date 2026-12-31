@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pages/login';
 import { requireEnv } from '../utils/env';
 
-test.describe('Login', () => {
+test.describe('Login', { tag: '@smoke' }, () => {
     let loginPage: LoginPage;
 
     test.beforeEach(async ({ page }) => {
@@ -11,9 +11,9 @@ test.describe('Login', () => {
     });
 
     test('success with valid credentials', async ({ page }) => {
+        await expect(loginPage.title).toHaveText('Swag Labs');
         await loginPage.login(requireEnv('TEST_USERNAME'), requireEnv('TEST_PASSWORD'));
-        
-        await expect(loginPage.title).toBe('Swag Labs');
+        await expect(page).toHaveURL(/inventory\.html/);
     });
 
     test('failure with invalid credentials', async() => {
